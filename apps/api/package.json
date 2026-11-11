@@ -11,8 +11,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "prisma:generate": "prisma generate",
-    "prisma:migrate": "prisma migrate dev",
-    "prisma:deploy": "prisma migrate deploy"
+    "prisma:migrate": "node --env-file=../../.env node_modules/prisma/build/index.js migrate dev",
+    "prisma:deploy": "node --env-file=../../.env node_modules/prisma/build/index.js migrate deploy"
   },
   "dependencies": {
     "@bulksms/shared": "workspace:*",
