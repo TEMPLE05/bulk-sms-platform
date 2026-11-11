@@ -1,0 +1,29 @@
+{
+  "name": "bulk-sms-platform",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "postinstall": "pnpm --filter @bulksms/shared build && pnpm --filter @bulksms/api prisma:generate",
+    "dev": "pnpm --filter @bulksms/shared build && pnpm -r --parallel --filter @bulksms/shared --filter @bulksms/api --filter @bulksms/worker --filter @bulksms/web dev",
+    "build": "pnpm -r build",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:migrate": "pnpm --filter @bulksms/api prisma:migrate",
+    "db:deploy": "pnpm --filter @bulksms/api prisma:deploy",
+    "db:studio": "pnpm --filter @bulksms/api exec prisma studio"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "globals": "^16.5.0",
+    "prettier": "^3.9.10",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.72.2"
+  }
+}
